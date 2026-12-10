@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The filter is defined at width zero and is empty because the top-left witness must be a column index.",
+      "clause": "indexed-array-count",
+      "conclusion": "The cardinality of the filter is the coefficient a(n) of the ordinary generating function.",
+      "definitions": "The input to the filter is the finite function type from row and column positions to the six values zero through five.",
+      "dependencies": "The finite type of arrays and the decidability of its legality predicate supply the enumeration and filter.",
+      "hypotheses": "The filter retains precisely the arrays meeting the upper-left, consecutive-column and row-major rules.",
+      "nonvacuity": "At width one the array with both entries zero qualifies. At every positive width, alternating columns filled with zero and one gives a legal array.",
+      "quantifiers": "The source defines a count at each positive width n. The Lean count takes each natural width and the series uses all coefficients.",
+      "scope_and_credit": "The indexed positions and six allowed values are from Hardin’s NAME field. Counting literal normalized arrays preserves that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top-left constraint survives at width one. At width zero the witness has empty domain.",
+      "clause": "upper-left-zero",
+      "conclusion": "For positive width the witness exists exactly when the unique upper-left cell contains zero.",
+      "definitions": "The first coordinate zero is the top row and j.val = 0 identifies the first column.",
+      "dependencies": "The witness uses the indexed array type and the natural number value of a finite column index.",
+      "hypotheses": "The equation A (0, j) = 0 is imposed together with all the other legality conditions.",
+      "nonvacuity": "At width one the array with both entries zero qualifies. At every positive width, alternating columns filled with zero and one gives a legal array.",
+      "quantifiers": "For each counted array the witness j is required to be an index in Fin n whose value is zero.",
+      "scope_and_credit": "This is Hardin’s top-left normalization in NAME and applies to all arrays counted by Barker’s series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one there is no j with a successor. Neither the quantifier over consecutive columns nor the source imposes vertical edges.",
+      "clause": "consecutive-columns",
+      "conclusion": "For entries u and v from zero through five, v equals 5 minus u exactly when their sum is five, so the two exclusions are preserved.",
+      "definitions": "The four row pairs span both horizontal edges and the two diagonal edges joining a pair of successive columns.",
+      "dependencies": "The successor index uses the proof j.val + 1 < n and the two numeric color values are obtained by Fin.val.",
+      "hypotheses": "Each edge forbids equal entries and natural-value sum five. The sum is taken in the natural numbers.",
+      "nonvacuity": "Columns filled alternately with zero and one meet both tests across every consecutive pair.",
+      "quantifiers": "Lean quantifies over all column indices j with a successor inside the width and all ordered pairs of row indices r and s.",
+      "scope_and_credit": "Hardin’s NAME gives the horizontal, diagonal and antidiagonal exclusions. This clause accounts for all three directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the antecedent color is absent the corresponding implication is vacuous. The upper-left zero has no predecessor requirement.",
+      "clause": "row-major-prerequisites",
+      "conclusion": "Both implications constrain the same array and together express the precedence relations in the source.",
+      "definitions": "The position rank is row times width plus column. The entire top row precedes the bottom row, and each row is read left to right.",
+      "dependencies": "The rank uses finite-index values and its strict comparison is the ordinary natural-number order.",
+      "hypotheses": "Colors two, three and four each require an earlier one. Color three also requires an earlier two.",
+      "nonvacuity": "The arrays using only zeros and ones meet both implications at every positive width.",
+      "quantifiers": "Each occurrence p of a restricted color requires an existential witness q at a strictly earlier position.",
+      "scope_and_credit": "The order condition comes from Hardin’s NAME. It fixes the required precedence among colors without adding a global color-usage condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one a first column exists and the absence of successor edges leaves the color order and the corner constraint.",
+      "clause": "width-zero",
+      "conclusion": "The empty filtered set has cardinality zero, so the extra Lean coefficient agrees with the positive-index series.",
+      "definitions": "At width zero Fin n is empty, so the explicit existential predicate for the upper-left cell fails on the empty array.",
+      "dependencies": "This uses the corner predicate and the finite filtered count before the count is cast from natural numbers to integers.",
+      "hypotheses": "The same upper-left-zero rule applies uniformly to the finite filter at all widths, including zero.",
+      "nonvacuity": "A zero-width array is excluded by the corner, while the all-zero width-one array qualifies.",
+      "quantifiers": "The source series begins at index one and Lean represents coefficients at every natural index.",
+      "scope_and_credit": "The zero coefficient supplies the formal extension of the positive indexing specified by the OEIS OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The series at x = 0 has zero constant coefficient by the corner constraint, and the denominator has value one there.",
+      "clause": "formal-series-and-unit",
+      "conclusion": "Multiplying the rational expression by the unit denominator is reversible and gives the Lean identity in the same direction.",
+      "definitions": "The series is PowerSeries.mk with the count at index n cast to ℤ. Each factor of the displayed denominator has constant coefficient one.",
+      "dependencies": "PowerSeries.Basic supplies the formal indeterminate and the constructor from integer coefficients.",
+      "hypotheses": "Their product has constant coefficient one and is a unit in the integer formal power-series ring.",
+      "nonvacuity": "The width-one array count gives coefficient three, as in the OEIS data and the linear term of the numerator.",
+      "quantifiers": "The formal equality compares the coefficients of every natural power of the indeterminate.",
+      "scope_and_credit": "The formal interpretation implements Barker’s displayed rational series coefficient by coefficient and needs no analytic convergence domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The missing width-zero coefficient is zero and the source index n ≥ 1 is represented faithfully by the series constructor.",
+      "clause": "barker-generating-function",
+      "conclusion": "The Lean left side is the displayed denominator times the count series and the right side is the displayed numerator.",
+      "definitions": "The left series is formed from the literal counts. The denominator factors and the cubic inside the numerator are preserved term for term.",
+      "dependencies": "The target uses the count definition and integer power-series operations. The proof reference invokes the fixed upstream result.",
+      "hypotheses": "All array restrictions belong to the defining filter. The formal identity adds no assumption on the natural coefficient index.",
+      "nonvacuity": "The leading nonzero coefficient is three, matching both the width-one legal arrays and the fixed source data.",
+      "quantifiers": "The source asserts one equality of ordinary generating functions for the entire sequence, hence equality in every degree.",
+      "scope_and_credit": "Barker proposed this identity on 10 October 2018 in Hardin’s entry. The later proof is credited to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "273adb4fe31db986c85ffe806e37f8d795e04725ac54868ffb534e5a6d4ddcac",
+  "repository": "lean4human/L4H-20261210-131823-EFF1-barker-a233175-strip-generating-function",
+  "reviewer_operation": "site-review-HJUMLsRm4boOkTZV-MNGhBMuTab5oBZOXCFtN1EXUSM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME, OFFSET and dated FORMULA passages of OEIS A233175 account for the indexed two-row arrays, the six values, the corner, the neighboring columns, the row-major prerequisites and the entire positive-index series. The frozen target defines exactly that count, adds the zero coefficient dictated by its corner condition, and clears a denominator with constant coefficient one. The closed form and empirical recurrence are other presentations for this same sequence with its displayed initial terms.",
+  "source_digest": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611",
+  "target_id": "proposition"
+}
