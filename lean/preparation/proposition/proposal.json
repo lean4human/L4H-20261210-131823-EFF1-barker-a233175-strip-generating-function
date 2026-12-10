@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $a(n)$ count the $2\\times n$ arrays with entries in $\\{0,1,2,3,4,5\\}$ that satisfy the following rules.",
+      "id": "indexed-array-count",
+      "lean_fragment": "  (Finset.univ.filter (fun A : Fin 2 × Fin n → Fin 6 => hardinA233175Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper-left entry is $0$.",
+      "id": "upper-left-zero",
+      "lean_fragment": "  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two cells in consecutive columns, their entries are distinct and their sum differs from $5$.",
+      "id": "consecutive-columns",
+      "lean_fragment": "  (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 2),\n    A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n      (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ hardinA233175Normal A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order, read the top row from left to right and then the bottom row from left to right. Every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$.",
+      "id": "row-major-prerequisites",
+      "lean_fragment": "  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean count at width zero is $a(0)=0$, since the upper-left cell is absent.",
+      "id": "width-zero",
+      "lean_fragment": "private def hardinA233175Legal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series is formal. The Lean count at width zero is $a(0)=0$, since the upper-left cell is absent. The denominator has constant term $1$, so clearing it gives the equivalent identity in $\\mathbb{Z}[[x]]$.",
+      "id": "formal-series-and-unit",
+      "lean_fragment": "  (1 - 4 * X) * (1 - 8 * X - 32 * X ^ 2) *\n    (PowerSeries.mk fun n => (hardinA233175Count n : ℤ)) =\n      X * (3 - 28 * X - 16 * X ^ 2 + 224 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Barker conjectures the ordinary generating function identity\n\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(3-28x-16x^2+224x^3)}{(1-4x)(1-8x-32x^2)}.$$",
+      "id": "barker-generating-function",
+      "lean_fragment": "  (1 - 4 * X) * (1 - 8 * X - 32 * X ^ 2) *\n    (PowerSeries.mk fun n => (hardinA233175Count n : ℤ)) =\n      X * (3 - 28 * X - 16 * X ^ 2 + 224 * X ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e12e747bfcbdab3cbe02098bcac5599f666795e5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts the indexed arrays by a finite filter and states the full identity in formal power series over the integers after multiplying by the denominator with constant coefficient one.",
+      "credit": "R. H. Hardin authored OEIS A233175 on 5 December 2013. Colin Barker posted the generating-function conjecture on 10 October 2018. The TrureTuring contributors proved the identity for the literal array count in HardinA233175PairStrip.result.",
+      "motivation": "The two-row strip count in OEIS A233175 asks how the indexed array count grows under the row-major normalization and the exclusion between consecutive columns. Barker’s rational series determines this count at every positive width.",
+      "statement": "For every positive integer $n$, let $a(n)$ count the $2\\times n$ arrays with entries in $\\{0,1,2,3,4,5\\}$ that satisfy the following rules. The upper-left entry is $0$. For any two cells in consecutive columns, their entries are distinct and their sum differs from $5$. In row-major order, read the top row from left to right and then the bottom row from left to right. Every occurrence of $2$, $3$, or $4$ has an earlier $1$, and every occurrence of $3$ has an earlier $2$.\n\nBarker conjectures the ordinary generating function identity\n\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(3-28x-16x^2+224x^3)}{(1-4x)(1-8x-32x^2)}.$$",
+      "title": "Barker’s generating-function conjecture for OEIS A233175"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限过滤集的基数定义数组计数，并利用分母常数项为一，在整数系数形式幂级数环中写出等价的清分母等式。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 5 日提交 OEIS A233175。Colin Barker 于 2018 年 10 月 10 日提出该生成函数猜想。TrureTuring 团队在 HardinA233175PairStrip.result 中证明了对应于原数组计数的等式。",
+      "motivation": "OEIS A233175 计数满足相邻列排斥和按行优先顺序限制的双行数组。巴克给出的有理生成函数决定每个正宽度的数组个数。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下条件的 $2\\times n$ 数组的个数，数组元素取自 $\\{0,1,2,3,4,5\\}$。左上角元素为 $0$。从任意一对相邻列中各取一格，所得两个元素互不相等，且其和不为 $5$。按行优先顺序，先从左到右读第一行，再从左到右读第二行。每次出现 $2$、$3$ 或 $4$ 之前都已出现 $1$，每次出现 $3$ 之前都已出现 $2$。\n\n巴克猜想其普通生成函数满足\n\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(3-28x-16x^2+224x^3)}{(1-4x)(1-8x-32x^2)}.$$",
+      "title": "巴克关于 OEIS A233175 的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131823-EFF1-barker-a233175-strip-generating-function",
+  "review_scope": {
+    "boundary_cases": "At width zero the upper-left witness cannot exist and the coefficient is zero. At width one there are no edge tests, and the possible bottom entries are zero, one and five.",
+    "correspondence": {
+      "conclusion": "Every coefficient of Barker’s rational ordinary generating function equals the count in its corresponding degree. Lean states the equivalent integer power-series equality with the denominator multiplied through.",
+      "correspondence": "The literal finite filter matches the array constraints. Its zero coefficient and the unit denominator make the formal Lean proposition equivalent to the positive-index rational identity.",
+      "definitions": "The two indexed rows and n indexed columns form the finite domain. Array values are integers zero through five, and the count is the cardinality after filtering for legality.",
+      "hypotheses": "The first cell is zero. All four bonds between two consecutive columns require distinct values with sum different from five. Row-major predecessors are required for the indicated colors.",
+      "reviewer": "site-review-HJUMLsRm4boOkTZV-MNGhBMuTab5oBZOXCFtN1EXUSM",
+      "scope": "The proposition is the full two-row generating-function conjecture in Barker’s dated OEIS block. The pair-label explanation and the other strip sizes are independent questions.",
+      "source_statement": "The fixed OEIS A233175 entry gives the array count in NAME and the indexing in OFFSET. The FORMULA G.f. line is the proposition under review."
+    },
+    "dependencies": "The target uses Mathlib for finite enumeration, decidable predicates and formal power series. The staged later proof uses the fixed upstream HardinA233175PairStrip.result.",
+    "domains": "Arrays are functions Fin 2 × Fin n → Fin 6 with n a natural number in Lean and positive in the OEIS series. The count lies in ℕ and the series coefficients lie in ℤ.",
+    "nonvacuity": "The top-left-zero constraint and both exclusions are satisfiable at all positive widths by alternating columns filled with zero and one.",
+    "preparer": "site-publication-e12e747bfcbdab3cbe02098bcac5599f666795e5",
+    "reviewer": "site-review-HJUMLsRm4boOkTZV-MNGhBMuTab5oBZOXCFtN1EXUSM",
+    "source_sha256": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611",
+    "target_digest": "b0e9db77296d34dea0f3e22de4dea6e2afb3488d034355e170e789041047a3a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233175, revision 7, FORMULA, the “G.f.” line in the “Conjectures from Colin Barker” block dated 10 October 2018. NAME and OFFSET specify the arrays and the indexing.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the OEIS entry. Colin Barker proposed the generating function on 10 October 2018. The TrureTuring contributors proved the identity for the literal array count in HardinA233175PairStrip.result at the cited revision.",
+    "revision": "e12e747bfcbdab3cbe02098bcac5599f666795e5",
+    "sha256": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611"
+  },
+  "source_digest": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611",
+  "sources": {
+    "README.md": {
+      "sha256": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Tactic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\n/-- Row-major first appearances for the OEIS A233175 arrays. -/\ndef hardinA233175Normal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\nprivate def hardinA233175Legal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n  (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 2),\n    A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n      (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ hardinA233175Normal A\n\ninstance hardinA233175DecidableNormal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Decidable (hardinA233175Normal A) :=\n  inferInstanceAs (Decidable (∀ _p : Fin 2 × Fin n, (_ → _) ∧ (_ → _)))\n\nprivate instance hardinA233175DecidableLegal {n : ℕ} (A : Fin 2 × Fin n → Fin 6) : Decidable (hardinA233175Legal A) :=\n  inferInstanceAs (Decidable ((_ : Prop) ∧ (_ : Prop) ∧ (_ : Prop)))\n\n/-- The literal filtered count, including the zero value at width zero. -/\ndef hardinA233175Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 2 × Fin n → Fin 6 => hardinA233175Legal A)).card\n\nopen PowerSeries\n\n/-- Barker’s generating-function conjecture in OEIS A233175. -/\ndef wishpool_target_prop : Prop :=\n  (1 - 4 * X) * (1 - 8 * X - 32 * X ^ 2) *\n    (PowerSeries.mk fun n => (hardinA233175Count n : ℤ)) =\n      X * (3 - 28 * X - 16 * X ^ 2 + 224 * X ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "b0e9db77296d34dea0f3e22de4dea6e2afb3488d034355e170e789041047a3a1"
+  },
+  "target_id": "proposition"
+}
