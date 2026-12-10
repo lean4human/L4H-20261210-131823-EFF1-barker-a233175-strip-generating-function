@@ -24,6 +24,30 @@
           "value": "该等式确定每个宽度的数组计数，并给出从宽度五开始成立的三阶线性递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At width zero the upper-left witness cannot exist and the coefficient is zero. At width one there are no edge tests, and the possible bottom entries are zero, one and five.",
+        "correspondence": {
+          "conclusion": "Every coefficient of Barker’s rational ordinary generating function equals the count in its corresponding degree. Lean states the equivalent integer power-series equality with the denominator multiplied through.",
+          "correspondence": "The literal finite filter matches the array constraints. Its zero coefficient and the unit denominator make the formal Lean proposition equivalent to the positive-index rational identity.",
+          "definitions": "The two indexed rows and n indexed columns form the finite domain. Array values are integers zero through five, and the count is the cardinality after filtering for legality.",
+          "hypotheses": "The first cell is zero. All four bonds between two consecutive columns require distinct values with sum different from five. Row-major predecessors are required for the indicated colors.",
+          "reviewer": "site-review-HJUMLsRm4boOkTZV-MNGhBMuTab5oBZOXCFtN1EXUSM",
+          "scope": "The proposition is the full two-row generating-function conjecture in Barker’s dated OEIS block. The pair-label explanation and the other strip sizes are independent questions.",
+          "source_statement": "The fixed OEIS A233175 entry gives the array count in NAME and the indexing in OFFSET. The FORMULA G.f. line is the proposition under review."
+        },
+        "dependencies": "The target uses Mathlib for finite enumeration, decidable predicates and formal power series. The staged later proof uses the fixed upstream HardinA233175PairStrip.result.",
+        "domains": "Arrays are functions Fin 2 × Fin n → Fin 6 with n a natural number in Lean and positive in the OEIS series. The count lies in ℕ and the series coefficients lie in ℤ.",
+        "evidence": {
+          "audit_sha256": "953fbcdac311c487e95ceaf547fb159cd39d0f95e927851d3bf93022f615f17e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "273adb4fe31db986c85ffe806e37f8d795e04725ac54868ffb534e5a6d4ddcac"
+        },
+        "nonvacuity": "The top-left-zero constraint and both exclusions are satisfiable at all positive widths by alternating columns filled with zero and one.",
+        "preparer": "site-publication-e12e747bfcbdab3cbe02098bcac5599f666795e5",
+        "reviewer": "site-review-HJUMLsRm4boOkTZV-MNGhBMuTab5oBZOXCFtN1EXUSM",
+        "source_sha256": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611",
+        "target_digest": "b0e9db77296d34dea0f3e22de4dea6e2afb3488d034355e170e789041047a3a1"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "e12e747bfcbdab3cbe02098bcac5599f666795e5",
         "sha256": "d2ecf68fff89ee8de8ad83dcdeccad4db440b8095936849a85b40dec6b337611"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b0e9db77296d34dea0f3e22de4dea6e2afb3488d034355e170e789041047a3a1"
     }
   }
